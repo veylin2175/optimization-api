@@ -12,7 +12,6 @@ var bufferPool = sync.Pool{
 	},
 }
 
-// Быстрый парсер целых чисел
 func fastAtoi(s string) (int, bool) {
 	var n int
 	for _, ch := range s {
@@ -29,22 +28,26 @@ func AddHandler(w http.ResponseWriter, r *http.Request) {
 	aStr := query.Get("a")
 	bStr := query.Get("b")
 
-	// Быстрый парсинг чисел
 	a, ok := fastAtoi(aStr)
 	if !ok {
 		w.WriteHeader(http.StatusBadRequest)
-		w.Write([]byte("Invalid parameter 'a'"))
+		_, err := w.Write([]byte("Invalid parameter 'a'"))
+		if err != nil {
+			return
+		}
 		return
 	}
 
 	b, ok := fastAtoi(bStr)
 	if !ok {
 		w.WriteHeader(http.StatusBadRequest)
-		w.Write([]byte("Invalid parameter 'b'"))
+		_, err := w.Write([]byte("Invalid parameter 'b'"))
+		if err != nil {
+			return
+		}
 		return
 	}
 
-	// Использование пула буферов
 	buf := bufferPool.Get().([]byte)[:0]
 	defer bufferPool.Put(buf)
 
@@ -53,5 +56,8 @@ func AddHandler(w http.ResponseWriter, r *http.Request) {
 	buf = append(buf, '}')
 
 	w.Header().Set("Content-Type", "application/json")
-	w.Write(buf)
+	_, err := w.Write(buf)
+	if err != nil {
+		return
+	}
 }
