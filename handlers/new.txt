@@ -1,0 +1,26 @@
+goos: windows
+goarch: amd64
+pkg: optimization-api/handlers
+cpu: AMD Ryzen 5 5500U with Radeon Graphics         
+BenchmarkAddHandler-12                	  212080	      5122 ns/op
+BenchmarkAddHandler-12                	  246661	      5195 ns/op
+BenchmarkAddHandler-12                	  211473	      5225 ns/op
+BenchmarkAddHandler-12                	  243765	      5122 ns/op
+BenchmarkAddHandler-12                	  228267	      5139 ns/op
+BenchmarkAddHandler-12                	  215911	      5290 ns/op
+BenchmarkAddHandler-12                	  235291	      5209 ns/op
+BenchmarkAddHandler-12                	  238894	      5120 ns/op
+BenchmarkAddHandler-12                	  203238	      5405 ns/op
+BenchmarkAddHandler-12                	  222474	      5246 ns/op
+BenchmarkAddHandlerInvalidInput-12    	  264386	      4156 ns/op
+BenchmarkAddHandlerInvalidInput-12    	  316989	      4029 ns/op
+BenchmarkAddHandlerInvalidInput-12    	  333747	      4079 ns/op
+BenchmarkAddHandlerInvalidInput-12    	  240982	      4213 ns/op
+BenchmarkAddHandlerInvalidInput-12    	  271482	      4158 ns/op
+BenchmarkAddHandlerInvalidInput-12    	  278496	      4193 ns/op
+BenchmarkAddHandlerInvalidInput-12    	  313386	      4029 ns/op
+BenchmarkAddHandlerInvalidInput-12    	  294142	      4048 ns/op
+BenchmarkAddHandlerInvalidInput-12    	  282022	      4092 ns/op
+BenchmarkAddHandlerInvalidInput-12    	  321968	      4121 ns/op
+PASS
+ok  	optimization-api/handlers	25.107s
