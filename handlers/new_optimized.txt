@@ -1,0 +1,26 @@
+goos: windows
+goarch: amd64
+pkg: optimization-api/handlers
+cpu: AMD Ryzen 5 5500U with Radeon Graphics         
+BenchmarkAddHandler-12                	  188778	      5937 ns/op	    6593 B/op	      23 allocs/op
+BenchmarkAddHandler-12                	  205730	      5994 ns/op	    6593 B/op	      23 allocs/op
+BenchmarkAddHandler-12                	  196989	      6016 ns/op	    6593 B/op	      23 allocs/op
+BenchmarkAddHandler-12                	  211894	      5945 ns/op	    6593 B/op	      23 allocs/op
+BenchmarkAddHandler-12                	  216488	      5905 ns/op	    6593 B/op	      23 allocs/op
+BenchmarkAddHandler-12                	  217632	      5512 ns/op	    6593 B/op	      23 allocs/op
+BenchmarkAddHandler-12                	  269212	      4678 ns/op	    6593 B/op	      23 allocs/op
+BenchmarkAddHandler-12                	  256078	      4665 ns/op	    6592 B/op	      23 allocs/op
+BenchmarkAddHandler-12                	  281900	      4549 ns/op	    6593 B/op	      23 allocs/op
+BenchmarkAddHandler-12                	  284191	      4620 ns/op	    6593 B/op	      23 allocs/op
+BenchmarkAddHandlerInvalidInput-12    	  340098	      3915 ns/op	    5867 B/op	      19 allocs/op
+BenchmarkAddHandlerInvalidInput-12    	  310219	      3854 ns/op	    5867 B/op	      19 allocs/op
+BenchmarkAddHandlerInvalidInput-12    	  307664	      3976 ns/op	    5867 B/op	      19 allocs/op
+BenchmarkAddHandlerInvalidInput-12    	  335919	      3913 ns/op	    5867 B/op	      19 allocs/op
+BenchmarkAddHandlerInvalidInput-12    	  335971	      3912 ns/op	    5867 B/op	      19 allocs/op
+BenchmarkAddHandlerInvalidInput-12    	  272742	      3851 ns/op	    5867 B/op	      19 allocs/op
+BenchmarkAddHandlerInvalidInput-12    	  305982	      3925 ns/op	    5867 B/op	      19 allocs/op
+BenchmarkAddHandlerInvalidInput-12    	  319297	      3870 ns/op	    5867 B/op	      19 allocs/op
+BenchmarkAddHandlerInvalidInput-12    	  293773	      3921 ns/op	    5867 B/op	      19 allocs/op
+BenchmarkAddHandlerInvalidInput-12    	  297081	      3932 ns/op	    5867 B/op	      19 allocs/op
+PASS
+ok  	optimization-api/handlers	25.933s

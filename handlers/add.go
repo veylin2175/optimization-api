@@ -6,37 +6,45 @@ import (
 	"sync"
 )
 
-type Response struct {
-	Result int `json:"result"`
-}
-
 var bufferPool = sync.Pool{
 	New: func() interface{} {
 		return make([]byte, 0, 1024)
 	},
 }
 
+// Быстрый парсер целых чисел
+func fastAtoi(s string) (int, bool) {
+	var n int
+	for _, ch := range s {
+		if ch < '0' || ch > '9' {
+			return 0, false
+		}
+		n = n*10 + int(ch-'0')
+	}
+	return n, true
+}
+
 func AddHandler(w http.ResponseWriter, r *http.Request) {
-	a, err := strconv.Atoi(r.URL.Query().Get("a"))
-	if err != nil {
+	query := r.URL.Query()
+	aStr := query.Get("a")
+	bStr := query.Get("b")
+
+	// Быстрый парсинг чисел
+	a, ok := fastAtoi(aStr)
+	if !ok {
 		w.WriteHeader(http.StatusBadRequest)
-		_, err = w.Write([]byte("Invalid parameter 'a'"))
-		if err != nil {
-			return
-		}
+		w.Write([]byte("Invalid parameter 'a'"))
 		return
 	}
 
-	b, err := strconv.Atoi(r.URL.Query().Get("b"))
-	if err != nil {
+	b, ok := fastAtoi(bStr)
+	if !ok {
 		w.WriteHeader(http.StatusBadRequest)
-		_, err = w.Write([]byte("Invalid parameter 'b'"))
-		if err != nil {
-			return
-		}
+		w.Write([]byte("Invalid parameter 'b'"))
 		return
 	}
 
+	// Использование пула буферов
 	buf := bufferPool.Get().([]byte)[:0]
 	defer bufferPool.Put(buf)
 
@@ -45,8 +53,5 @@ func AddHandler(w http.ResponseWriter, r *http.Request) {
 	buf = append(buf, '}')
 
 	w.Header().Set("Content-Type", "application/json")
-	_, err = w.Write(buf)
-	if err != nil {
-		return
-	}
+	w.Write(buf)
 }
